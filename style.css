@@ -1,0 +1,85 @@
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #0f1117;
+    color: #e6e6e6;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .container {
+    max-width: 480px;
+    width: 100%;
+    background: #171a23;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  p.sub { color: #9099ab; font-size: 0.9rem; margin-bottom: 24px; }
+  button {
+    background: #4f7cff;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    width: 100%;
+    margin-top: 10px;
+  }
+  button:hover { background: #3d68f0; }
+  button:disabled { background: #333a4d; cursor: not-allowed; }
+  input {
+    background: #0f1117;
+    border: 1px solid #2a2f3d;
+    color: #e6e6e6;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 0.95rem;
+    margin-top: 10px;
+  }
+  .room-code {
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    text-align: center;
+    background: #0f1117;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 14px;
+    color: #4f7cff;
+    font-weight: bold;
+  }
+  .status {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #0f1117;
+    font-size: 0.85rem;
+    color: #9099ab;
+  }
+  .status.connected { color: #4fdc7c; }
+  .progress-wrap {
+    margin-top: 14px;
+    background: #0f1117;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 10px;
+    display: none;
+  }
+  .progress-bar {
+    height: 100%;
+    background: #4f7cff;
+    width: 0%;
+    transition: width 0.15s ease;
+  }
+  #fileInput { margin-top: 14px; }
+  .divider { text-align:center; color:#4a5266; margin: 18px 0; font-size:0.8rem; }
+  a.download-link {
+    display: block;
+    margin-top: 10px;
+    color: #4fdc7c;
+    text-decoration: none;
+    font-weight: bold;
+  }

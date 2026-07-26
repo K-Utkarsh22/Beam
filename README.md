@@ -54,12 +54,24 @@ file transfer (the real payload, kept off the server entirely).
 
 ```
 .
-├── signaling_server.py     # Python WebSocket signaling server
-├── index.html               # Frontend: UI + WebRTC + file transfer logic
-├── requirements.txt          # Python dependencies
-├── SETUP_INSTRUCTIONS.md     # Detailed run instructions
-└── README.md                 # This file
+├── signaling_server.py      # Python WebSocket signaling server (RoomManager + handler)
+├── test_signaling_server.py # Unit tests for RoomManager (no real sockets needed)
+├── index.html                # Frontend: UI + WebRTC + file transfer logic
+├── requirements.txt           # Runtime dependency (websockets)
+├── requirements-dev.txt        # + pytest, for running the test suite
+├── SETUP_INSTRUCTIONS.md        # Detailed run instructions (incl. ngrok)
+└── README.md                     # This file
 ```
+
+`signaling_server.py` separates two concerns that used to live in one
+function:
+
+- **`RoomManager`** — pure in-memory bookkeeping (create a room, seat a
+  guest, look up "the other peer", clean up on disconnect). No sockets
+  are opened here, no `asyncio` — which is exactly why it's unit-testable
+  in isolation (see `test_signaling_server.py`).
+- **`handler()`** — the actual WebSocket event loop: reads messages,
+  decides what they mean, calls into `RoomManager`, and sends replies.
 
 ## Quick start
 
@@ -68,7 +80,7 @@ file transfer (the real payload, kept off the server entirely).
 python -m venv venv
 source venv/bin/activate      # Windows: venv\Scripts\activate
 
-# 2. Install dependencies
+# 2. Install dependencies (add -r requirements-dev.txt if you want to run tests)
 pip install -r requirements.txt
 
 # 3. Run the signaling server
@@ -79,6 +91,13 @@ python signaling_server.py
 
 See `SETUP_INSTRUCTIONS.md` for full details, including how to test
 across two different computers using ngrok.
+
+## Running the tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest test_signaling_server.py -v
+```
 
 ## Known limitations / future work
 
